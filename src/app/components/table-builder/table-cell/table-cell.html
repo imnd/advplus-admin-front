@@ -1,0 +1,10 @@
+@if (data.field.badges) {
+  <app-badge
+    [value]="data.value"
+    [badges]="data.field.badges"
+  />
+} @else if (fieldComponent) {
+  <ng-container *ngComponentOutlet="fieldComponent; inputs: { data }" />
+} @else {
+  {{ getText() }}
+}

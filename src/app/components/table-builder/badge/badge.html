@@ -1,0 +1,8 @@
+@if (text) {
+  <div class="d-flex justify-content-center">
+    <span [class]="badges | toBadge : value" class="badge rounded text-uppercase">
+      {{ text }}
+    </span>
+  </div>
+}
+

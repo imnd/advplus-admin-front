@@ -1,0 +1,3 @@
+@for (slot of processedSlots; track slot.cleanName) {
+  <ng-container *ngTemplateOutlet="slot.templateRef; context: { $implicit: propsData }"></ng-container>
+}

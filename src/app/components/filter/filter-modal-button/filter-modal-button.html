@@ -1,0 +1,42 @@
+<fragment v-if="hasFilters">
+  <b-button
+    @click="modal = !modal"
+    class="dropdown-toggle mr-1"
+    variant="default"
+  >
+    <i class="fas fa-filter mr-1"></i>
+  </b-button>
+
+  <b-modal
+    v-model="modal"
+    title="Filters"
+    content-class="ps-tabs p-0"
+    body-class="p-0"
+    header-class="py-2"
+    footer-class="py-2"
+    size="lg"
+    centered
+    static
+  >
+    <b-form
+      @keyup.enter="applyFilters"
+    >
+      <FormElement
+        v-for="(filter, i) in filters"
+        :value="usedFilters"
+        :data="filter"
+        :key="i"
+        store-module-name="filter"
+        :mb="false"
+      />
+    </b-form>
+    <template #modal-footer>
+      <b-button @click="clearFilter" variant="default">
+        Clear
+      </b-button>
+      <b-button @click="applyFilters" variant="primary">
+        Search
+      </b-button>
+    </template>
+  </b-modal>
+</fragment>

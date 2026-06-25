@@ -1,0 +1,70 @@
+@import 'libs/vue-multiselect/vue-multiselect.scss';
+
+.multiselect {
+  @include font-size($input-font-size);
+  min-height: $form-element-md-height;
+
+  &__input, &__single {
+    @include font-size($input-font-size);
+    margin-bottom: 0;
+    padding: 0;
+  }
+  &.multiselect--active {
+    .multiselect__tags {
+      background: #fff;
+    }
+  }
+
+  .multiselect__option {
+    border-bottom: 1px solid #f3f3f3;
+
+    span {
+      white-space: normal;
+    }
+
+    &.multiselect__option--selected {
+      background: #ddd;
+      border-bottom: 1px solid #fff;
+    }
+  }
+
+  &__single {
+    margin-bottom: 0;
+    font-weight: 400;
+  }
+
+  &__placeholder{
+    margin-bottom: 0;
+  }
+
+  &__tags {
+    @include font-size($input-font-size);
+    background-color: $main-bg-color;
+    height: auto;
+    overflow: auto;
+    min-height: $form-element-md-height !important;
+    padding-left: $input-padding-x;
+    span {
+      padding: 0;
+    }
+  }
+  &__content-wrapper {
+    font-weight: 400 !important;
+  }
+
+  &__placeholder{
+    font-weight: 400;
+  }
+
+  &__select {
+    height: $form-element-md-height;
+    width: 2rem !important;
+  }
+
+  &.is-invalid {
+    .multiselect__tags {
+      @extend .form-control, .is-invalid;
+    }
+  }
+
+}

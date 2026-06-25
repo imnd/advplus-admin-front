@@ -1,0 +1,75 @@
+// -------------------------------------------------------------------------------
+// Imports
+
+@import "libs/nouislider/mixins";
+@import "libs/vue-quill-editor/mixins";
+@import "libs/vue-dropzone/mixins";
+@import "libs/vue-awesome-swiper/mixins";
+@import "libs/spinkit/mixins";
+@import "libs/vue-plyr/mixins";
+@import "libs/vue-slider-component/mixins";
+@import "libs/vue-multiselect/mixins";
+@import "libs/vue-input-tag/mixins";
+@import "libs/vuejs-datepicker/mixins";
+@import "libs/vue-flatpickr-component/mixins";
+@import "libs/sweet-modal-vue/mixins";
+@import "libs/vue-notification/mixins";
+@import "libs/vue-form-wizard/mixins";
+@import "libs/vue-simple-calendar/mixins";
+
+// -------------------------------------------------------------------------------
+// Theme mixin
+
+@mixin appwork-libs-theme($background, $color: null) {
+  @include nouislider-theme($background);
+  @include quill-theme($background);
+  @include dropzone-theme($background);
+  @include swiper-theme($background);
+  @include spinkit-theme($background);
+  @include plyr-theme($background, $color);
+  @include vue-slider-theme($background, $color);
+  @include vue-multiselect-theme($background, $color);
+  @include vue-input-tag-theme($background, $color);
+  @include vuejs-datepicker-theme($background, $color);
+  @include flatpickr-theme($background, $color);
+  @include sweet-modal-vue-theme($background);
+  @include vue-notification-theme($background, $color);
+  @include vue-form-wizard-theme($background);
+  @include vue-simple-calendar-theme($background);
+}
+
+@mixin appwork-libs-material-theme($background, $color: null) {
+  @include material-nouislider-theme($background);
+  @include quill-theme($background);
+  @include dropzone-theme($background);
+  @include swiper-theme($background);
+  @include spinkit-theme($background);
+  @include plyr-theme($background, $color);
+  @include material-vue-slider-theme($background, $color);
+  @include material-vue-multiselect-theme($background, $color);
+  @include vue-input-tag-theme($background, $color);
+  @include vuejs-datepicker-theme($background, $color);
+  @include flatpickr-theme($background, $color);
+  @include sweet-modal-vue-theme($background);
+  @include vue-notification-theme($background, $color);
+  @include vue-form-wizard-theme($background);
+  @include vue-simple-calendar-theme($background);
+}
+
+@mixin appwork-libs-dark-theme($background, $color: null) {
+  @include nouislider-theme($background);
+  @include quill-theme($background);
+  @include dropzone-theme($background);
+  @include swiper-theme($background);
+  @include spinkit-theme($background);
+  @include plyr-theme($background, $color);
+  @include vue-slider-theme($background, $color);
+  @include vue-multiselect-theme($background, $color);
+  @include vue-input-tag-theme($background, $color);
+  @include vuejs-datepicker-dark-theme($background, $color);
+  @include flatpickr-dark-theme($background, $color);
+  @include sweet-modal-vue-theme($background);
+  @include vue-notification-theme($background, $color);
+  @include vue-form-wizard-theme($background);
+  @include vue-simple-calendar-dark-theme($background);
+}

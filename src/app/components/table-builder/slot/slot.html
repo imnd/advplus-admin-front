@@ -1,0 +1,4 @@
+@let ref = getSlotRef(name);
+@if (ref) {
+  <ng-container [ngTemplateOutlet]="ref" [ngTemplateOutletContext]="{ $implicit: slotData() }" />
+}

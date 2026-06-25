@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { AuthStore } from '@/store/auth/auth.store';
+import { UserStore } from '@/store/user.store';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [ RouterOutlet ],
   templateUrl: './app.html',
-  styleUrl: './app.css'
 })
+
 export class App {
-  protected readonly title = signal('advplus-admin-front');
+  private auth = inject(AuthStore);
+  private user = inject(UserStore);
+
+  protected readonly title = signal('front-ng');
+
+  constructor() {
+    if (this.auth.token()) {
+      this.user.login();
+    }
+  }
 }

@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "6cabc57d-b9cd-446a-98ed-191957cd91fc"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -25,8 +26,14 @@
               }
             ],
             "styles": [
-              "src/styles.css"
-            ]
+              "src/assets/scss/main.scss",
+              "src/assets/fonts/fontawesome.css",
+              "src/assets/fonts/ionicons.css",
+              "src/assets/fonts/linearicons.css"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/assets/scss"]
+            }
           },
           "configurations": {
             "production": {
@@ -47,7 +54,13 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -62,7 +75,10 @@
               "buildTarget": "advplus-admin-front:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "allowedHosts": ["advplus"]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"

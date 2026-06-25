@@ -1,0 +1,113 @@
+.ps-tabs {
+  &.ps-vertical {
+    .tab-content {
+      background-color: #fff;
+    }
+
+    .tab-pane {
+      padding: 1.5rem;
+    }
+
+    .col-auto {
+      background-color: #fff;
+      padding-top: 1.5rem !important;
+      padding-bottom: 1.5rem !important;
+      border-right: 1px solid $main-bg-color !important;
+    }
+
+    .ps-tab {
+      a {
+        font-size: 0.9rem !important;
+        border-left: 4px solid transparent !important;
+
+        border-top: 1px solid transparent !important;
+        border-bottom: 1px solid transparent !important;
+      }
+
+      a.active {
+        border-left: 4px solid #26B4FF !important;
+        border-radius: unset;
+
+        border-top: 1px solid $main-bg-color !important;
+        border-bottom: 1px solid $main-bg-color !important;
+      }
+    }
+  }
+
+  .tab-content {
+    background-color: unset;
+    border: unset;
+  }
+
+  .tab-pane {
+    padding: 0;
+  }
+
+  .form-group:last-child {
+    margin-bottom: unset;
+  }
+}
+
+.ps-tab {
+  a,
+  a:hover,
+  a:focus {
+    font-weight: 500;
+    border: unset !important;
+    margin: unset !important;
+    background: unset;
+    font-size: 0.92rem;
+
+    transition-property: color;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in-out;
+  }
+
+  a:hover,
+  a:focus {
+    color: #26B4FF !important;
+  }
+
+  a:hover:not(.active),
+  a:focus:not(.active) {
+    color: #26B4FF !important;
+  }
+}
+
+.ps-card {
+  border: unset;
+  border-radius: unset;
+
+  .card-header {
+    font-size: 0.9rem;
+    color: #26B4FF;
+    line-height: unset;
+  }
+
+  .card-body .form-group:last-child {
+    margin-bottom: unset;
+  }
+}
+
+@media (max-width: 991px) {
+  .ps-container {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.ps-table-in-form {
+  .ps-table-header {
+    background-color: #fff;
+    padding: 0 0.625rem;
+  }
+}
+
+.bg-main {
+  background-color: $main-bg-color !important;
+}
+.ql-toolbar {
+  @extend .bg-main;
+}
+

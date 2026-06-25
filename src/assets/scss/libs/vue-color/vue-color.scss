@@ -1,0 +1,30 @@
+.colorpicker {
+  position: relative;
+
+  .vc-sketch {
+    position: absolute;
+    top: 37px;
+    z-index: 10;
+
+    &-hue-wrap {
+      height: 24px !important;
+    }
+    &-color-wrap {
+      height: 24px !important;
+    }
+    .vc-hue-picker {
+      height: 22px;
+    }
+  }
+
+  .color-preview {
+    background-color: $main-bg-color;
+    border-right: 0;
+
+    div {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #ddd;
+    }
+  }
+}

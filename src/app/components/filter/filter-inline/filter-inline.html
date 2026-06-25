@@ -1,0 +1,60 @@
+@if (hasFilters) {
+  <ng-container>
+    <div class="form-row align-items-center">
+      @for (filter of filtersIterator; track $index) {
+        <div
+          class="filter-inline col-md"
+          (keyup.enter)="filtersApplied.emit()"
+        >
+          <div class="form-group">
+            <label [for]="filter.name" class="col-form-label pt-0">
+              {{ filter.label }}:
+            </label>
+            <app-form-field
+              [value]="filterStore.usedFilters()[filter.name]"
+              (input)="handleInput(filter.name, $event)"
+              :data="filter"
+              :key="i"
+            />
+          </div>
+        </div>
+      }
+
+      <div class="col-sm-6 col-md-2 col-xl-1">
+        <b-form-group>
+          <label class="form-label d-none d-md-block" style="opacity: 0">Clear</label>
+          <b-button
+            (click)="clearFilter"
+            v-if="hasFilters"
+            :disabled="loading" size="sm"
+            type="submit"
+            data-style="expand-left"
+            class="btn mr-2 btn-block"
+            variant="default"
+          >
+            Clear
+          </b-button>
+        </b-form-group>
+      </div>
+
+      <div class="col-sm-6 col-md-2 col-xl-1">
+        <b-form-group>
+          <label class="form-label d-none d-md-block" style="opacity: 0">Filter</label>
+          <b-button
+            @click="applyFilters"
+            v-if="hasFilters"
+            :disabled="loading"
+            size="sm"
+            type="submit"
+            data-style="expand-left"
+            class="btn mr-2 btn-block"
+            variant="primary"
+          >
+            <b-spinner v-if="loading" small label="Small Spinner"></b-spinner>
+            Search
+          </b-button>
+        </b-form-group>
+      </div>
+    </div>
+  </ng-container>
+}

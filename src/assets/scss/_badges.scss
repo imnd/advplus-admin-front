@@ -1,0 +1,112 @@
+.badge {
+  @extend .badge;
+  font-size: 11px;
+  padding: 5px;
+  min-width: 70px;
+  text-transform: uppercase;
+  border-width: 2px;
+
+  &.counter {
+    min-width: 21px;
+  }
+
+  &.default {
+    @extend .badge-default;
+  }
+
+  &.blue {
+    @extend .badge-primary;
+  }
+
+  &.gray {
+    @extend .badge-secondary;
+  }
+
+  &.green {
+    @extend .badge-success;
+  }
+
+  &.cyan {
+    @extend .badge-info;
+  }
+
+  &.yellow {
+    color: #fff;
+    background-color: $yellow;
+  }
+  
+  &.orange {
+    @extend .badge-warning;
+  }
+
+  &.red {
+    @extend .badge-danger;
+  }
+
+  &.light {
+    color: #212529;
+    background-color: #f8f9fa;
+  }
+
+  &.dark {
+    @extend .badge-outline-dark;
+  }
+
+  &.short-default {
+    @extend .badge-default;
+    min-width: 40px;
+  }
+
+  @include appwork-badge-variant('&.light-blue', #00a4de);
+
+  // Outline
+  &.outline-default {
+    @extend .badge-outline-default;
+  }
+
+  &.outline-blue {
+    @extend .badge-outline-primary;
+  }
+
+  &.outline-gray {
+    @extend .badge-outline-secondary;
+  }
+
+  &.outline-green {
+    @extend .badge-outline-success;
+  }
+
+  &.outline-cyan {
+    @extend .badge-outline-info;
+  }
+
+  &.outline-yellow {
+    color: #fff;
+    background-color: $yellow;
+  }
+
+  &.outline-orange {
+    @extend .badge-outline-warning;
+  }
+
+  &.outline-red {
+    @extend .badge-outline-danger;
+  }
+
+  &.outline-light {
+    color: #212529;
+    background-color: #f8f9fa;
+  }
+
+  &.outline-dark {
+    @extend .badge-outline-dark;
+  }
+
+
+  @include appwork-badge-outline-variant('&.outline-light-blue', #00a4de);
+
+  &.outline-short-default {
+    @extend .badge-outline-default;
+    min-width: 40px;
+  }
+}

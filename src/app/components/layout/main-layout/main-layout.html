@@ -1,0 +1,31 @@
+<div class="layout-wrapper layout-2">
+  <app-overlay
+    [class]="'overlay'"
+    [variant]="'white'"
+    [spinnerVariant]="'primary'"
+    [spinnerType]="'grow'"
+    [opacity]="1"
+    [show]="loading()"
+  />
+
+  <div class="layout-inner" [style.display]="!loading()">
+    <app-side-nav />
+
+    <div class="layout-container bg-main">
+      <app-navbar />
+
+      <div class="layout-content">
+        <div class="router-transitions container-fluid flex-grow-1 container-p-y">
+          <router-outlet />
+        </div>
+
+        <app-footer />
+      </div>
+    </div>
+  </div>
+  <div
+    class="layout-overlay"
+    (click)="closeSidenav()"
+    [style.display]="!loading()"
+  ></div>
+</div>

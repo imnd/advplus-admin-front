@@ -1,0 +1,26 @@
+<div class="sidenav-item" [class]="{
+  active,
+  disabled,
+  open,
+  'sidenav-item': true,
+}">
+  <a href="javascript:void(0)" [class]="`sidenav-link sidenav-toggle ${linkClass}`">
+    @if (icon) {
+      <i class="sidenav-icon" [class]="icon"></i>
+    }
+    <div>
+      <ng-content select="[link-text]" />
+    </div>
+
+    @if (badge) {
+      <div class="pl-1 ml-auto">
+        <div class="badge" [class]="badgeClass">
+          {{badge}}
+        </div>
+      </div>
+    }
+  </a>
+  <div class="sidenav-menu">
+    <ng-content />
+  </div>
+</div>

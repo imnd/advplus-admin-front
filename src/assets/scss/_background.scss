@@ -1,0 +1,39 @@
+.bg {
+
+  &-blue {
+    @extend .bg-primary;
+  }
+  &-gray {
+    @extend .bg-secondary;
+  }
+
+  &-green {
+    @extend .bg-success;
+  }
+
+  &-cyan {
+    @extend .bg-info;
+  }
+
+  &-yellow {
+    @extend .bg-warning;
+  }
+
+  &-orange {
+    @extend .bg-warning;
+  }
+
+  &-red {
+    @extend .bg-danger;
+  }
+
+  &-light {
+    color: #212529;
+    background-color: #f8f9fa;
+  }
+
+  &-dark {
+    @extend .bg-dark;
+  }
+
+}

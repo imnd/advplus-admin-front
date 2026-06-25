@@ -1,0 +1,50 @@
+<app-table
+  #table
+  [apiEndpoint]="getTableApiEndpoint()"
+  [filters]="filters"
+>
+  <ng-template appSlot="actions-buttons-after-edit" let-props>
+    <ng-content select="[slot='table-actions-buttons-after-edit']" />
+  </ng-template>
+
+  <ng-template appSlot="buttons" let-props>
+    <ng-content select="[slot='table-buttons']" />
+  </ng-template>
+
+  <ng-template appSlot="before-create-button" let-props>
+    <ng-content select="[slot='table-before-create-button']" />
+  </ng-template>
+
+  <ng-template appSlot="actions-buttons-before" let-props>
+    <ng-content select="[slot='table-actions-buttons-before']" />
+  </ng-template>
+
+  <ng-template appSlot="actions-buttons" let-props>
+    <ng-content select="[slot='table-actions-buttons']" />
+  </ng-template>
+
+  <ng-template appSlot="after-create-button">
+    @if (getFilterApiEndpoint()) {
+      <app-filter-modal-button (filtersApplied)="applyFilters()" />
+    }
+    <ng-content select="[slot='table-after-create-button']" />
+  </ng-template>
+
+  <ng-template appSlot="before-table">
+    @if (getStatusApiEndpoint) {
+      <app-status
+        #status
+        [apiEndpoint]="getStatusApiEndpoint"
+        [filters]="filters"
+      />
+    }
+    @if (hasFilters) {
+      <div class="card mb-2 pt-2 px-3 d-none d-md-block">
+        @if (getFilterApiEndpoint()) {
+          <app-filter-inline (filtersApplied)="applyFilters()" />
+        }
+      </div>
+    }
+    <ng-content select="[slot='table-before-table']" />
+  </ng-template>
+</app-table>

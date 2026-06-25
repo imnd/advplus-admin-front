@@ -1,0 +1,16 @@
+@media (min-width: 576px) {
+  .ps-xl {
+    width: 40% !important;
+  }
+}
+
+.modal-slide {
+  .modal-content {
+    padding: 0;
+    background: var(--bg-main);
+  }
+
+  .modal-body {
+    padding-bottom: 1rem;
+  }
+}

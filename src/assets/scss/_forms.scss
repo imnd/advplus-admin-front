@@ -1,0 +1,95 @@
+@import 'libs/vue-input-tag/vue-input-tag.scss';
+@import 'libs/vue-color/vue-color.scss';
+
+.radio-buttons-field label.btn:not(.active) {
+  background-color: $main-bg-color !important;
+}
+
+select.custom-select {
+  background-color: $main-bg-color;
+}
+
+.table select.custom-select {
+  background-color: #fff;
+}
+
+.quill-editor {
+  &.is-invalid {
+    border: 1px solid var(--danger);
+  }
+}
+
+.is-required {
+  &:after {
+    content: " *" !important;
+    color: var(--danger) !important;
+  }
+}
+
+.form-control {
+  @extend .form-control;
+  height: $form-element-md-height;
+  &, &.file-control{
+    background-color: $main-bg-color;
+  }
+}
+
+//.form-control-ps-md,
+//.input-group-ps-md,
+//.custom-select {
+//  height: $form-element-md-height;
+//
+//  .form-control,
+//  .input-group-prepend,
+//  .input-group-append {
+//    height: $form-element-md-height;
+//
+//    .btn {
+//      line-height: $form-element-md-line-height;
+//    }
+//  }
+//}
+
+
+.repeater-field-item {
+  border: 1px solid var(--light);
+
+  &:not(:last-of-type) {
+    border-bottom: none;
+  }
+  a {
+    &.not-collapsed {
+      border-bottom: 1px solid var(--light);
+    }
+  }
+}
+
+.contrast .col-auto {
+  background-color: transparent;
+}
+
+.vue-tel-input, .vue-tel-input input {
+  border: none !important;
+  background-color: $main-bg-color !important;
+}
+
+.radio-buttons-field{
+  padding: ($input-padding-y * .5) ($input-padding-x * .5);
+  background-color: transparent;
+  label.btn {
+    border: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include font-size($input-font-size);
+
+    &:not(.active) {
+      background-color: var(--light);
+      color: var(--back);
+    }
+  }
+}
+
+.highlight {
+  background-color: #fff6d9;
+}

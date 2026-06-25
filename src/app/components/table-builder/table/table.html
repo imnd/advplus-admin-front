@@ -1,0 +1,178 @@
+<app-slot [name]="'before-header'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+
+@if (!noHeader()) {
+  <div
+    class="d-flex justify-content-between align-items-center flex-column flex-md-row w-100 font-weight-bold py-0 py-md-3 mb-3"
+    [ngClass]="headerClass()">
+
+    <h4 class="d-inline-block m-0">
+      <app-slot [name]="'before-title'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+
+      @if (!noTitle() && label()) {
+        @if (getSlotRef('title')) {
+          <app-slot [name]="'title'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+        } @else {
+          {{ label() }}
+          @if (label()) {
+            <span class="text-muted font-weight-light">/ List</span>
+          }
+        }
+      }
+      <app-slot [name]="'after-title'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+    </h4>
+
+    <div class="d-flex justify-content-end align-items-end mt-3 mt-md-0">
+      <app-slot [name]="'before-header-buttons'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+
+      @if (!noHeaderButtons()) {
+
+        @if (getSlotRef('header-buttons')) {
+          <app-slot [name]="'header-buttons'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+        } @else {
+          <app-slot [name]="'before-create-button'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+
+          @if (!noCreationButton() && hasCreateAccess()) {
+            <button class="btn btn-success mr-1" (click)="createItem()">
+              <i class="ion ion-md-add mr-1"></i> Create
+            </button>
+          }
+          <app-slot
+            [name]="'after-create-button'"
+            [slotData]="slotData()"
+            [getSlotRef]="getSlotRef"
+          />
+
+          <div class="dropdown mr-1">
+            <button class="btn btn-default dropdown-toggle" [disabled]="loading()" type="button" data-toggle="dropdown">
+              <i class="ion ion-md-eye mr-1"></i>
+            </button>
+            <div class="dropdown-menu p-3">
+              @for (column of headers(); track column.key) {
+                @if (column.key !== 'actions') {
+                  <div class="form-check">
+                    <input type="checkbox" class="form-check-input" [id]="column.key" [checked]="column.shownOnTable"
+                           (change)="changeShown(column, $event)">
+                    <label class="form-check-label" [for]="column.key">{{ column.label }}</label>
+                  </div>
+                }
+              }
+            </div>
+          </div>
+          @if (hasExportAccess()) {
+            <TableDownload
+              [columns]="headers()"
+              [queryParams]="getQueryParams()"
+              [loading]="loading()"
+              [apiEndpoint]="apiEndpoint()"
+              [presets]="forceFilters()"
+            />
+          }
+        }
+      }
+
+      <app-slot
+        [name]="'after-header-buttons'"
+        [slotData]="slotData()"
+        [getSlotRef]="getSlotRef"
+      />
+    </div>
+  </div>
+}
+
+<app-slot [name]="'after-header'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+
+<div class="table">
+  <app-slot [name]="'before-table'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+
+  <div class="card">
+    <table class="table table-hover mb-0 ps-table">
+      <thead>
+      <tr>
+        @for (col of processedHeaders(); track col.key) {
+          <th [ngClass]="col.thClass" (click)="sortingChanged(col.key)">
+            {{ col.label }}
+            @if (col.hasOwnProperty('tooltip')) {
+              <app-tooltip [tooltip]="col['tooltip']" />
+            }
+          </th>
+        }
+      </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          <tr>
+            <td [attr.colspan]="processedHeaders().length" class="text-center p-4">
+              <Loader />
+            </td>
+          </tr>
+        } @else {
+          @for (row of items().data; track row.id || row.uuid) {
+            <tr>
+              @for (col of processedHeaders(); track col.key) {
+                <td [ngClass]="col.tdClass">
+                  @if (col.key === 'actions') {
+                    @if (hasAnyAction()) {
+                      <div class="text-center text-nowrap">
+                        <app-slot [name]="'actions-buttons-before'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+
+                        @if (getSlotRef('actions-buttons')) {
+                          <app-slot [name]="'actions-buttons'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+                        } @else if (hasItemAnyAction(row)) {
+                          <div class="dropdown">
+                            <button class="btn btn-default btn-sm icon-btn md-btn-flat" type="button"
+                                    data-toggle="dropdown">
+                              <i class="ion ion-md-menu"></i>
+                            </button>
+                            <div class="dropdown-menu">
+                              @if (hasActionAccess('edit', row.defaultActions)) {
+                                <button class="dropdown-item" (click)="editItem(row)">Edit</button>
+                              }
+                              <app-slot [name]="'actions-buttons-after-edit'" [slotData]="slotData()"
+                                        [getSlotRef]="getSlotRef" />
+
+                              @if (hasActionAccess('log', row.defaultActions)) {
+                                <button class="dropdown-item" (click)="logItem(row)">Logs</button>
+                              }
+                              <app-slot [name]="'actions-buttons-after-log'" [slotData]="slotData()"
+                                        [getSlotRef]="getSlotRef" />
+
+                              <div class="dropdown-divider"></div>
+                              @if (hasActionAccess('delete', row.defaultActions)) {
+                                <button class="dropdown-item text-danger" (click)="removeItem(row)">Remove</button>
+                              }
+                            </div>
+                          </div>
+                        }
+                        <app-slot [name]="'actions-buttons-after'" [slotData]="slotData()" [getSlotRef]="getSlotRef" />
+                      </div>
+                    }
+                  } @else {
+                    <app-table-cell [data]="row[col.key]" />
+                  }
+                </td>
+              }
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+@if (modalEdit()) {
+  <app-table-form-modal
+    [apiEndpoint]="apiEndpoint"
+    [forceValues]="formForceValues()"
+    [presets]="formPresets()"
+    (dataSentSuccess)="fetchData()"
+  >
+    <slot-adapter [propsData]="slotData()">
+      @for (slot of allSlots; track slot.name) {
+        @if (slot.name.startsWith('modal-edit-')) {
+          <ng-container [ngTemplateOutlet]="slot.templateRef" />
+        }
+      }
+    </slot-adapter>
+  </app-table-form-modal>
+}

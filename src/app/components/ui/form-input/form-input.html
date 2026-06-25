@@ -1,0 +1,10 @@
+<input
+  [value]="value"
+  class="form-control {{ class }}"
+  [type]="type"
+  [placeholder]="placeholder"
+  [disabled]="disabled"
+  [tabindex]="tabindex"
+  (input)="onInput($event)"
+  (blur)="onTouched()"
+/>

@@ -1,0 +1,28 @@
+<ng-template #modal let-modal>
+  <app-form
+    [apiEndpoint]="getApiEndpoint()"
+    [resourceId]="resourceId"
+    [forceValues]="forceValues"
+    [presets]="presets"
+    (dataSentSuccess)="dataSentSuccess.emit(true)"
+    [noCreationRedirect]="true"
+  >
+    <ng-template appSlot="after-header-buttons">
+      <ng-content select="[slot='modal-edit-form-after-header-buttons']" />
+      <button class="btn btn-default ml-1" type="button" (click)="closeModal()">
+        Cancel
+      </button>
+    </ng-template>
+
+    <ng-template appSlot="after-header-log-action-button">
+      <ng-content select="[slot='modal-edit-form-after-header-log-action-button']" />
+    </ng-template>
+
+    <ng-template appSlot="after-footer-buttons">
+      <ng-content select="[slot='modal-edit-form-after-footer-buttons']" />
+      <button class="btn btn-default ml-1" type="button" (click)="closeModal()">
+        Cancel
+      </button>
+    </ng-template>
+  </app-form>
+</ng-template>

@@ -1,0 +1,9 @@
+<i
+  class="ml-1 fas fa-question-circle text-muted"
+  [ngbTooltip]="tooltip.isHtml ? tooltipTemplate : tooltip.text"
+  placement="top"
+></i>
+
+<ng-template #tooltipTemplate>
+  <span [innerHTML]="tooltip.text"></span>
+</ng-template>

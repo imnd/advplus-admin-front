@@ -1,0 +1,118 @@
+<b-tabs
+  v-if="(isHorizontalTab || isVerticalTab)"
+  active-nav-item-class="text-primary"
+  nav-wrapper-class="px-0 pt-0 border-0"
+  :nav-class="{
+              'mx-0': true,
+              'p-0': true,
+              'nav-fill': isHorizontalTab
+            }"
+  :class="{
+              'nav-tabs-top': isHorizontalTab,
+              'nav-tabs-left': isVerticalTab,
+              'mb-3': true,
+              'contrast': true,
+              'ps-vertical': isVerticalTab,
+              'ps-tabs': true,
+            }"
+  :vertical="isVerticalTab"
+  card
+>
+  <FormElement
+    v-for="(child, i) in data.children"
+    :data="child"
+    :key="i"
+    v-show="show(child.depends)"
+    :store-module-name="storeModuleName"
+  />
+</b-tabs>
+<b-tab v-else-if="data.component === 'TabElement'" title-item-class="ps-tab">
+  <template #title>
+    {{ data.label }}
+    <b-badge
+      v-if="childrenErrorsCount"
+      variant="danger"
+      class="counter"
+      pill
+    >
+      {{ childrenErrorsCount }}
+    </b-badge>
+
+  </template>
+  <FormElement
+    v-for="(child, i) in data.children"
+    :data="child"
+    :key="i"
+    :store-module-name="storeModuleName"
+    v-show="show(child.depends)"
+    :highlight="highlight"
+  />
+</b-tab>
+<b-card
+  v-else-if="data.component === 'Group'"
+  :header="data.label"
+  header-tag="h6"
+  header-text-variant="uppercase"
+  :class="{'mb-3': true}"
+  class="ps-card"
+>
+  <FormElement
+    v-for="(child, i) in data.children"
+    :data="child"
+    :key="i"
+    :store-module-name="storeModuleName"
+    v-show="show(child.depends)"
+    :highlight="highlight"
+  />
+</b-card>
+<repeater
+  v-else-if="data.component === 'Repeater'"
+  :data="data"
+  :fields-values="model"
+  :value="model[data.name]"
+  @input="handleInput($event)"
+  :highlight="highlight"
+/>
+<b-card
+  v-else-if="data.component === 'HasOne'"
+  :header="data.label"
+  header-tag="h6"
+  class="border-0"
+  :header-class="`mb-0 border border-bottom-0`"
+  :body-class="`p-0`"
+>
+  <HasOne
+    :data="data"
+    :fields-values="model"
+    :value="model[data.name]"
+    @input="handleInput($event)"
+    :highlight="highlight"
+  />
+</b-card>
+<fragment v-else>
+  <b-form-group
+    v-show="show(data.depends)"
+    :label-for="data.name"
+    label-align-md="left"
+    :label-class="isRequired(data)"
+    :label-cols-md="3"
+    class="ps-group"
+    :class="{ 'highlight': isHighlight(data.name) }"
+  >
+    <template #label>
+      {{ data.label }}
+      <tooltip
+        v-if="data.tooltip"
+        :tooltip="data.tooltip"
+      />
+    </template>
+
+    <field
+      :data="data"
+      :fields-values="model"
+      :value="model[data.name]"
+      @input="handleInput($event)"
+      :disabled="disabled(data.depends)"
+    />
+  </b-form-group>
+</fragment>

@@ -1,0 +1,49 @@
+<ui-side-nav [orientation]="orientation" [class]="curClasses">
+  <!-- Brand -->
+  @if (orientation !== 'horizontal') {
+    <div class="app-brand d-flex">
+      <svg class="mt-1" viewBox="0 0 130 40" xmlns="http://www.w3.org/2000/svg">
+        <image href="vendor/images/logo.svg"  width="130" height="40" />
+      </svg>
+      <a [routerLink]="'/'" class="app-brand-text sidenav-text font-weight-normal ml-2"></a>
+      <a href="javascript:void(0)" class="layout-sidenav-toggle sidenav-link text-large ml-auto" (click)="toggleSidenav()">
+        <i class="ion ion-md-menu align-middle"></i>
+      </a>
+    </div>
+  }
+  @if (orientation !== 'horizontal') {
+    <div class="sidenav-divider mt-0"></div>
+  }
+  <!-- Links -->
+  <div class="sidenav-inner" [class]="{ 'py-1': orientation !== 'horizontal' }">
+    @for (item of menuStore.menuItems(); track item.title) {
+      @if (item.submenu !== undefined) {
+        <app-sidenav-menu
+          [icon]="item.icon"
+          [active]="isMenuActive(item.link)"
+          [open]="isMenuOpen(item.link, item.group)"
+          [badge]="item.counter"
+        >
+          <ng-container link-text>{{ item.title }}</ng-container>
+          @for (subItem of item.submenu; track subItem.title) {
+            <app-sidenav-router-link
+              [to]="addDefaultFilters(subItem.link, subItem.filters)"
+              [badge]="subItem.counter"
+            >
+              {{ subItem.title }}
+            </app-sidenav-router-link>
+          }
+        </app-sidenav-menu>
+      } @else {
+        <app-sidenav-router-link
+          [icon]="item.icon"
+          [to]="addDefaultFilters(item.link, item.filters)"
+          [active]="isMenuActive(item.link)"
+          [badge]="item.counter"
+        >
+          {{ item.title }}
+        </app-sidenav-router-link>
+      }
+    }
+ </div>
+</ui-side-nav>

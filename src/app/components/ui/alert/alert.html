@@ -1,0 +1,11 @@
+@if (showAlert) {
+  <div
+    [class]="variant + 'alert fade'"
+    [class.hidden]="!showAlert"
+    role="alert"
+  >
+    {{ text }}
+    <button type="button" class="btn-close" (click)="closeAlert()" aria-label="Close"></button>
+  </div>
+}
+

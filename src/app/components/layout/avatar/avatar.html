@@ -1,0 +1,18 @@
+@if (filePath()) {
+  <img
+    [src]="filePath()"
+    [width]="size()"
+    [height]="size()"
+    class="rounded-circle"
+    style="object-fit: cover;"
+  />
+} @else {
+  <span
+    class="rounded-circle d-inline-flex align-items-center justify-content-center text-white"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
+    [style.background-color]="color() || bgColor"
+    [style.font-size.px]="size() / 2.5">
+    {{ initials }}
+  </span>
+}

@@ -1,0 +1,56 @@
+.find-member {
+
+  &__result {
+    min-height: 300px;
+  }
+
+  .btn {
+    border: solid 1px #e2e2e2;
+    border-top: none;
+  }
+
+  &__member-card {
+    position: relative;
+    border: solid 1px #e2e2e2;
+    width: 230px;
+
+    &:hover {
+      background: rgba(#fff, 0.75) !important;
+    }
+
+    &__checkbox {
+      position: absolute;
+      top: 0;
+      right: -35px;
+    }
+  }
+
+  &__kids-block {
+    width: 230px;
+  }
+
+  &__search-result {
+    max-height: 550px;
+    min-height: 265px;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    &__none {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 190px;
+
+      span {
+        margin-top: 15px;
+        font-size: 18px;
+        color: rgb(78, 81, 85);
+      }
+    }
+  }
+}

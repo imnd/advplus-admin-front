@@ -1,0 +1,24 @@
+<div class="mb-3 form-group">
+  @if (label) {
+    <label class="form-label">{{ label }}</label>
+  }
+
+  <ng-content />
+
+  @if (control?.invalid && control?.touched) {
+    <div class="invalid-feedback d-block">
+      @if (control?.errors?.['required']) {
+        Поле обязательно
+      }
+      @if (control?.errors?.['email']) {
+        Некорректный email
+      }
+      @if (control?.errors?.['minlength']) {
+        Минимум {{ control?.errors?.['minlength'].requiredLength }} символов
+      }
+      @if (control?.errors?.['maxlength']) {
+        Максимум {{ control?.errors?.['maxlength'].requiredLength }} символов
+      }
+    </div>
+  }
+</div>

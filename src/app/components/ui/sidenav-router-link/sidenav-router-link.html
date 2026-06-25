@@ -1,0 +1,31 @@
+<div
+  class="sidenav-item"
+  [class.active]="active || rla.isActive"
+  [class.disabled]="disabled">
+
+  <a
+    class="sidenav-link"
+    [class]="linkClass"
+    [routerLink]="to"
+    [replaceUrl]="replace"
+    routerLinkActive
+    #rla="routerLinkActive"
+    [routerLinkActiveOptions]="{ exact }">
+
+    @if (icon) {
+      <i class="sidenav-icon" [class]="icon"></i>
+    }
+
+    <div>
+      <ng-content />
+    </div>
+
+    @if (badge) {
+      <div class="pl-1 ml-auto">
+        <div class="badge" [class]="badgeClass">
+          {{ badge }}
+        </div>
+      </div>
+    }
+  </a>
+</div>

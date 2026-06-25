@@ -1,0 +1,55 @@
+@import "variables";
+@import "bootstrap/bootstrap";
+@import "appwork";
+
+@import "theme-corporate";
+@import "colors";
+@import "uikit";
+
+@import "style";
+
+@import "background";
+@import "badges";
+@import "buttons";
+@import "tables";
+@import "forms";
+@import "nav";
+@import "filter-inline";
+@import "imnd";
+@import "timeline";
+@import "checkin-modal";
+
+@import "libs/vue-data-tables/vue-data-tables";
+@import "libs/vue-notification/vue-notification";
+@import "libs/vue-form-wizard/vue-form-wizard";
+
+
+@import "libs/vue-multiselect-component/vue-multiselect-component";
+@import "libs/vue-tel-input/vue-tel-input";
+@import "libs/vue-color/vue-color";
+
+
+// Active menu decoration
+
+.bg-sidenav-theme.sidenav-vertical,
+.bg-sidenav-theme .sidenav-vertical {
+  .sidenav-item.active > .sidenav-link:not(.sidenav-toggle)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-left: 4px solid $primary-color;
+  }
+
+  .layout-collapsed &:not(:hover),
+  &.sidenav-collapsed:not(:hover) {
+    .sidenav-item .sidenav-item.active > .sidenav-link:not(.sidenav-toggle)::after {
+      display: none;
+    }
+  }
+}
+
+:root {
+  --blue: #26B4FF !important;
+}

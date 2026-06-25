@@ -1,0 +1,5 @@
+<div class="d-flex flex-wrap row mb-3">
+  @for (status of statuses; track $index) {
+    <ng-container *ngComponentOutlet="getComponent(status.component); inputs: { status: status, loading: loading }" />
+  }
+</div>

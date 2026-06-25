@@ -1,0 +1,114 @@
+.btn {
+
+  @mixin active-color {
+    &.active {
+      color: #fff;
+    }
+  }
+
+  &:focus, &.focus{
+    box-shadow: none;
+  }
+
+  &-default {
+    @extend .badge-default;
+    @include active-color;
+  }
+
+  &-blue {
+    @extend .badge-primary;
+    @include active-color;
+  }
+
+  &-gray {
+    @extend .badge-secondary;
+    @include active-color;
+  }
+
+  &-green {
+    @extend .badge-success;
+    @include active-color;
+  }
+
+  &-cyan {
+    @extend .badge-info;
+    @include active-color;
+  }
+
+  &-yellow {
+    background-color: $yellow;
+    @include active-color;
+  }
+
+  &-orange {
+    @extend .badge-warning;
+    @include active-color;
+  }
+
+  &-red {
+    @extend .badge-danger;
+    @include active-color;
+  }
+
+  &-light {
+    color: #212529;
+    background-color: #f8f9fa;
+  }
+
+  &-dark {
+    @extend .badge-outline-dark;
+    @include active-color;
+  }
+
+  &-short-default {
+    @extend .badge-default;
+    min-width: 40px;
+  }
+
+  // Outline
+  &-outline-default {
+    @extend .badge-outline-default;
+  }
+
+  &-outline-blue {
+    @extend .badge-outline-primary;
+  }
+
+  &-outline-gray {
+    @extend .badge-outline-secondary;
+  }
+
+  &-outline-green {
+    @extend .badge-outline-success;
+  }
+
+  &-outline-cyan {
+    @extend .badge-outline-info;
+  }
+
+  &-outline-yellow {
+    background-color: $yellow;
+  }
+
+  &-outline-orange {
+    @extend .badge-outline-warning;
+  }
+
+  &-outline-red {
+    @extend .badge-outline-danger;
+  }
+
+  &-outline-light {
+    color: #212529;
+    background-color: #f8f9fa;
+  }
+
+  &-outline-dark {
+    @extend .badge-outline-dark;
+  }
+
+  &-outline-short-default {
+    @extend .badge-outline-default;
+    min-width: 40px;
+  }
+}

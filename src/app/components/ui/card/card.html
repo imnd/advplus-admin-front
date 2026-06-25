@@ -1,0 +1,11 @@
+<div class="card">
+<!--  @if (title) {-->
+<!--    <div class="card-header" >{{ title }}</div>-->
+<!--  }-->
+  <div class="card-body">
+    <ng-content />
+  </div>
+  <div class="card-footer">
+    <ng-content select="[footer]" />
+  </div>
+</div>
